@@ -4,14 +4,14 @@ export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/atoms/Container.astro';
 import Button from '../components/atoms/Button.astro';
-import GoogleAds from '../components/atoms/GoogleAds.astro';
+import BookingConversion from '../components/atoms/BookingConversion.astro';
 import { site, whatsappDefaultLink } from '../data/site';
 ---
 
 <BaseLayout title={`¡Cita agendada! — ${site.name}`}>
   <Fragment slot="head">
     <meta name="robots" content="noindex, nofollow" />
-    <GoogleAds bookingConversion />
+    <BookingConversion />
   </Fragment>
 
   <main class="flex min-h-screen items-center bg-navy py-[84px] text-white max-sm:py-14">
@@ -38,7 +38,7 @@ import { site, whatsappDefaultLink } from '../data/site';
   import { CONFIRMATION_STORAGE_KEY, type BookingConfirmation } from '../lib/confirmation';
 
   // Detalle de la cita que dejó el formulario antes de redirigir. Se borra al
-  // leerlo para no dejar el teléfono guardado; GoogleAds ya lo leyó en el <head>
+  // leerlo para no dejar el teléfono guardado; BookingConversion ya lo leyó en el <head>
   // (los scripts de módulo corren después) y al recargar no se repite la conversión.
   try {
     const stored = sessionStorage.getItem(CONFIRMATION_STORAGE_KEY);

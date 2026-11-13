@@ -1,0 +1,23 @@
+---
+/**
+ * Etiqueta de Google (contenedor GTM-TML25R6T), copiada tal cual de Google.
+ * Google pide pegarla en todas las páginas, justo después de <head>, y una sola
+ * vez por página: por eso solo la incluye BaseLayout, como primer elemento del
+ * <head> tras <meta charset>. `is:inline` evita que Astro procese el script.
+ *
+ * El contenedor solo trae GA4 (G-RBMB7Z55XQ). El `config` de Google Ads carga la
+ * cuenta AW-456549161 en esta misma etiqueta (sin añadir una segunda) para que
+ * BookingConversion pueda enviar la conversión de cita agendada en /gracias.
+ */
+const GTM_ID = 'GTM-TML25R6T';
+---
+
+<!-- Google tag (gtm.js) -->
+<script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-456549161');
+</script>

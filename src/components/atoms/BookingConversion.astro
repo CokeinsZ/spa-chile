@@ -1,0 +1,22 @@
+---
+/**
+ * Conversión de Google Ads "cita agendada" (solo en /gracias, dentro del <head>).
+ * Usa el `gtag` que define GoogleTag en BaseLayout, que va antes en el <head>.
+ * Se envía únicamente si BookingForm dejó una cita en sessionStorage, con su id
+ * como transaction_id para que Google descarte recargas y duplicados.
+ */
+import { CONFIRMATION_STORAGE_KEY } from '../../lib/confirmation';
+
+const BOOKING_CONVERSION = 'AW-456549161/U05-CJCs-6odEKnG2dkB';
+---
+
+<script is:inline define:vars={{ sendTo: BOOKING_CONVERSION, storageKey: CONFIRMATION_STORAGE_KEY }}>
+  try {
+    const booking = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+    if (booking && booking.id) {
+      gtag('event', 'conversion', { send_to: sendTo, transaction_id: String(booking.id) });
+    }
+  } catch {
+    // Sin sessionStorage o con datos corruptos no se registra la conversión
+  }
+</script>
