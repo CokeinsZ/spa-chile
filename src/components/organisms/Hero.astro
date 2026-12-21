@@ -20,13 +20,28 @@ const statusLines = [
 ];
 ---
 
+{/*
+  Transición por scroll entre dos vistas apiladas dentro de un bloque fijo (sticky).
+  Ninguna capa tiene scroll propio: todo lo mueve el scroll de la página. Un contenedor
+  con overflow-y-auto dentro del bloque fijo "capturaba" el gesto táctil (el dedo
+  desplazaba ese contenedor y no la página), y la animación no arrancaba hasta
+  volver a tocar la pantalla. Si una vista no cabe en pantalla, el script desplaza
+  su contenido con el mismo scroll de la página.
+*/}
 <div id="hero-scroll" class="relative h-[260vh] supports-[height:100svh]:h-[260svh]">
   <div
     id="hero-sticky"
     class="sticky top-[77px] h-[calc(100vh-77px)] overflow-hidden sm:top-[93px] sm:h-[calc(100vh-93px)] supports-[height:100svh]:h-[calc(100svh-77px)] supports-[height:100svh]:sm:h-[calc(100svh-93px)]"
   >
-    {/* ── CAPA 1: Primera vista (v3 apaisada, texto sobre el fondo vacío derecho) ── */}
-    <div id="first-view" class="absolute inset-0 z-[2] bg-[#c3dcea] will-change-[opacity,transform]">
+    {/*
+      ── CAPA 1: Primera vista (v3 apaisada, texto sobre el fondo vacío derecho) ──
+      Es contenedor de tamaño (container-type: size): las unidades cqw/cqh de su
+      interior miden esta capa, así el texto se ubica respecto de la foto de fondo.
+    */}
+    <div
+      id="first-view"
+      class="absolute inset-0 z-[2] overflow-hidden bg-[#c3dcea] [container-type:size] will-change-[opacity,transform]"
+    >
       {/* Fondo fotográfico a pantalla completa de la capa */}
       <img
         id="intro-bg"
@@ -36,32 +51,45 @@ const statusLines = [
         fetchpriority="high"
       />
 
-      <div class="relative flex h-full flex-col max-[900px]:overflow-y-auto">
-        {/* En móvil la foto va arriba como franja (y se usa la v1) */}
+      <div id="first-view-inner" class="relative flex min-h-full flex-col will-change-transform">
+        {/* En móvil la foto va arriba como franja (y se usa la v1), recortada para que el título asome */}
         <img
           src="/primera_vista.jpg"
           alt=""
           aria-hidden="true"
-          class="hidden w-full shrink-0 object-contain object-center max-[900px]:block max-[900px]:h-auto"
+          width="848"
+          height="1264"
+          class="hidden w-full shrink-0 object-cover object-[center_8%] max-[900px]:block max-[900px]:h-auto max-[900px]:max-h-[42cqh]"
         />
 
+        {/*
+          Desktop: los logos de marcas de la foto ocupan el 16% superior de la imagen,
+          que se escala con object-cover (alto = máx(alto de capa, 55.8% del ancho)).
+          El padding superior deja el texto siempre por debajo de los logos:
+          máx(16cqh, 9cqw) + 24px de aire.
+        */}
         <Container
-          class="grid flex-1 grid-cols-2 items-center gap-10 py-8 max-[900px]:grid-cols-1 max-[900px]:gap-5 max-[900px]:py-6"
+          class="grid flex-1 grid-cols-2 items-center gap-10 pt-[calc(max(16cqh,9cqw)+24px)] pb-8 max-[900px]:grid-cols-1 max-[900px]:gap-5 max-[900px]:py-6"
         >
           {/* Mitad izquierda: vacía en desktop para dejar ver técnico + refrigerador */}
-          <div class="max-[900px:hidden]" aria-hidden="true"></div>
+          <div class="max-[900px]:hidden" aria-hidden="true"></div>
 
-          <div id="intro-text" class="text-navy will-change-[opacity,transform] md:mt-12 md:pl-6 lg:mt-16 lg:pl-10">
+          <div id="intro-text" class="text-navy will-change-[opacity,transform] min-[901px]:pl-6 lg:pl-10">
             <h1
-              class="max-w-[560px] font-display text-[clamp(30px,4.6vw,56px)] leading-[1.08] font-bold text-balance"
+              class="max-w-[560px] font-display text-[clamp(28px,min(3.6cqw,6.6cqh),46px)] leading-[1.08] font-bold text-balance max-[900px]:text-[clamp(26px,7.2cqw,40px)]"
+            >
+              Reparamos refrigeradores, aire acondicionado y cámaras de frío
+            </h1>
+            <p
+              class="mt-4 max-w-[540px] font-display text-[clamp(17px,min(1.7cqw,3.3cqh),23px)] leading-[1.35] font-semibold text-balance text-navy/85 max-[900px]:text-[clamp(16px,4.4cqw,20px)]"
             >
               Tu primera y mejor opción en Chile para marcas americanas
               <span class="text-teal-deep"> — y mucho más.</span>
-            </h1>
-            <p class="mt-5 max-w-[480px] text-base leading-[1.7] text-navy/80">
+            </p>
+            <p class="mt-4 max-w-[480px] text-[15px] leading-[1.65] text-navy/80">
               Especialistas en Sub-Zero, Viking, Thermador, GE, Kenmore, Whirpool, Mabe, Maytag, Frigidaire y muchas más. Diagnóstico honesto, repuestos originales y garantía por escrito.
             </p>
-            <div class="mt-7 flex flex-wrap items-center gap-3.5">
+            <div class="mt-6 flex flex-wrap items-center gap-3.5">
               <Button href="#contacto" variant="dark">Solicitar diagnóstico</Button>
               <span class="inline-flex items-center gap-2 text-[13px] font-semibold text-navy/60">
                 <svg
@@ -88,7 +116,7 @@ const statusLines = [
       class="absolute inset-0 z-[1] opacity-0 will-change-[opacity,transform]"
       aria-hidden="true"
     >
-      <section class="relative flex h-full overflow-hidden overflow-y-auto bg-navy text-white">
+      <section class="relative flex h-full overflow-hidden bg-navy text-white">
         {/* Imagen de fondo */}
         <img
           id="main-hero-bg"
@@ -107,6 +135,7 @@ const statusLines = [
         </div>
 
         <Container
+          id="main-hero-inner"
           class="relative z-[3] m-auto grid w-full grid-cols-[1.05fr_0.85fr] items-center gap-10 py-10 max-[900px]:grid-cols-1 max-[900px]:gap-8 max-sm:px-10"
         >
           <div id="main-hero-content" class="will-change-[opacity,transform]">
@@ -195,6 +224,9 @@ const statusLines = [
       transform: none !important;
       visibility: visible !important;
     }
+    #first-view {
+      container-type: normal !important;
+    }
   </style>
 </noscript>
 
@@ -203,12 +235,14 @@ const statusLines = [
     const scrollWrap = document.getElementById('hero-scroll');
     const sticky = document.getElementById('hero-sticky');
     const firstView = document.getElementById('first-view');
+    const firstInner = document.getElementById('first-view-inner');
     const introBg = document.getElementById('intro-bg');
     const introText = document.getElementById('intro-text');
     const mainHero = document.getElementById('main-hero');
+    const mainInner = document.getElementById('main-hero-inner');
     const mainContent = document.getElementById('main-hero-content');
     const mainBg = document.getElementById('main-hero-bg');
-    if (!scrollWrap || !sticky || !firstView || !mainHero) return;
+    if (!scrollWrap || !sticky || !firstView || !firstInner || !mainHero || !mainInner) return;
 
     // Movimiento reducido: mostrar ambas secciones apiladas, sin transición por scroll.
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -218,6 +252,8 @@ const statusLines = [
       sticky.style.top = '0';
       sticky.style.height = 'auto';
       firstView.style.position = 'relative';
+      // Sin esto la capa (contenedor de tamaño) colapsaría a alto 0 fuera del bloque fijo.
+      firstView.style.containerType = 'normal';
       mainHero.style.position = 'relative';
       mainHero.style.opacity = '1';
       mainHero.style.visibility = 'visible';
@@ -225,19 +261,48 @@ const statusLines = [
       return;
     }
 
+    // Recorrido del fundido entre vistas, en alturas de pantalla.
+    const FADE_SCREENS = 1.6;
+    // Fracción del fundido en que el hero principal ya está completo.
+    const MAIN_IN_AT = 0.85;
+
     const clamp01 = (v) => Math.min(1, Math.max(0, v));
     let ticking = false;
 
+    // Medidas en px; se recalculan cuando cambia el tamaño de la pantalla o del contenido.
+    let start = 0; // scrollY en que el bloque queda fijado
+    let introOverflow = 0; // lo que no cabe de la primera vista (fase 1)
+    let fadeDistance = 1; // recorrido del fundido (fase 2)
+    let mainOverflow = 0; // lo que no cabe del hero principal (fase 3)
+
+    function measure() {
+      const viewH = sticky.clientHeight;
+      const stickyTop = parseFloat(getComputedStyle(sticky).top) || 0;
+      start = scrollWrap.getBoundingClientRect().top + window.scrollY - stickyTop;
+      introOverflow = Math.max(0, firstInner.offsetHeight - viewH);
+      mainOverflow = Math.max(0, mainInner.offsetHeight - viewH);
+      fadeDistance = Math.max(1, Math.round(viewH * FADE_SCREENS));
+      // La fase 3 empieza cuando el hero ya está completo y se solapa con la pausa final del fundido.
+      const pinned = introOverflow + Math.max(fadeDistance, fadeDistance * MAIN_IN_AT + mainOverflow);
+      scrollWrap.style.height = `${Math.ceil(viewH + pinned)}px`;
+      update();
+    }
+
     function update() {
       ticking = false;
-      const total = scrollWrap.offsetHeight - sticky.offsetHeight;
-      if (total <= 0) return;
-      const progress = clamp01(window.scrollY / total);
+      const y = Math.max(0, window.scrollY - start);
+
+      // Fase 1: si la primera vista no cabe en pantalla, su contenido sube con el scroll.
+      const introShift = Math.min(y, introOverflow);
+      firstInner.style.transform = introShift ? `translate3d(0, ${-introShift}px, 0)` : '';
+
+      // Fase 2: fundido entre la primera vista y el hero principal.
+      const progress = clamp01((y - introOverflow) / fadeDistance);
 
       // La intro se va en el primer 70% del recorrido.
       const out = clamp01(progress / 0.7);
       // El hero entra desde el 25% y está completo al 85%.
-      const inn = clamp01((progress - 0.25) / 0.6);
+      const inn = clamp01((progress - 0.25) / (MAIN_IN_AT - 0.25));
 
       const easeOut = 1 - Math.pow(1 - out, 2);
       const easeIn = inn * inn * (3 - 2 * inn);
@@ -270,6 +335,13 @@ const statusLines = [
       if (mainBg) {
         mainBg.style.transform = `scale(${1.12 - 0.12 * easeIn})`;
       }
+
+      // Fase 3: si el hero principal no cabe en pantalla, su contenido sube hasta verse completo.
+      const mainShift = Math.min(
+        mainOverflow,
+        Math.max(0, y - introOverflow - fadeDistance * MAIN_IN_AT),
+      );
+      mainInner.style.transform = mainShift ? `translate3d(0, ${-mainShift}px, 0)` : '';
     }
 
     function requestUpdate() {
@@ -279,8 +351,15 @@ const statusLines = [
       }
     }
 
-    update();
+    // Fuentes e imágenes cambian la altura del contenido al cargar: se vuelve a medir.
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(measure);
+      observer.observe(sticky);
+      observer.observe(firstInner);
+      observer.observe(mainInner);
+    }
+    window.addEventListener('resize', measure);
     window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', requestUpdate);
+    measure();
   })();
 </script>

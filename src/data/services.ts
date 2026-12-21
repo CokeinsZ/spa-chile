@@ -12,7 +12,7 @@ export const services: Service[] = [
   {
     code: '01 / LAV',
     image: '/lavadora.png',
-    title: 'Lavadoras',
+    title: 'Reparación de lavadoras',
     description:
       'Fugas, ruidos, no centrifuga, no enciende, tarjetas electrónicas y sistemas de carga frontal y superior.',
     brands: 'LG · SAMSUNG · WHIRLPOOL · MABE',
@@ -20,7 +20,7 @@ export const services: Service[] = [
   {
     code: '02 / SEC',
     image: '/secadora.png',
-    title: 'Secadoras',
+    title: 'Mantenimiento de secadoras',
     description:
       'No calienta, ciclos incompletos, correas y resistencias, mantenimiento de ductos y sensores de humedad.',
     brands: 'LG · SAMSUNG · WHIRLPOOL · MABE',
@@ -28,7 +28,7 @@ export const services: Service[] = [
   {
     code: '03 / A/C',
     image: '/aire-acondicionado.png',
-    title: 'Aire acondicionado',
+    title: 'Reparación de aire acondicionado',
     description:
       'Instalación, recarga de gas, limpieza de filtros y evaporadora, mantenimiento preventivo tipo split e inverter.',
     brands: 'LG · MIDEA · YORK · CARRIER',
@@ -36,7 +36,7 @@ export const services: Service[] = [
   {
     code: '04 / REF',
     image: '/nevera.png',
-    title: 'Refrigeración',
+    title: 'Reparación de refrigeradores',
     description:
       'Neveras que no enfrían, fugas de gas, termostatos, compresores y sellado de empaques.',
     brands: 'MABE · WHIRLPOOL · SAMSUNG · LG',
@@ -44,7 +44,7 @@ export const services: Service[] = [
   {
     code: '05 / CFR',
     image: '/camara-frio.png',
-    title: 'Cámaras de frío',
+    title: 'Reparación de cámaras de frío',
     description:
       'Fabricación, mantenimiento y reparación para restaurantes, tiendas y negocios — cuartos fríos, exhibidores y neveras industriales.',
     brands: 'EQUIPOS COMERCIALES · TODAS LAS MARCAS',

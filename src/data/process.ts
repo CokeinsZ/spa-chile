@@ -7,7 +7,7 @@ export interface ProcessStep {
 export const processSteps: ProcessStep[] = [
   {
     number: '01',
-    title: 'Diagnóstico',
+    title: 'Diagnóstico de equipo',
     description:
       'Un técnico revisa el equipo en su casa o negocio e identifica la falla real, no solo el síntoma.',
   },
@@ -19,7 +19,7 @@ export const processSteps: ProcessStep[] = [
   },
   {
     number: '03',
-    title: 'Reparación',
+    title: 'Reparación de equipos',
     description:
       'Trabajamos con repuestos adecuados y probamos el equipo en funcionamiento real antes de irnos.',
   },
