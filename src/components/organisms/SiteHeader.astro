@@ -3,6 +3,7 @@ import Container from '../atoms/Container.astro';
 import Button from '../atoms/Button.astro';
 import NavLinks from '../molecules/NavLinks.astro';
 import MobileMenu from '../molecules/MobileMenu';
+import Icon from '../atoms/Icon.astro';
 import { site } from '../../data/site';
 ---
 
@@ -21,6 +22,14 @@ import { site } from '../../data/site';
     <NavLinks class="max-[860px]:hidden" />
 
     <div class="flex items-center gap-2.5 max-sm:gap-1.5">
+      {/* Solo en móvil: llamada directa al mismo número del botón de WhatsApp */}
+      <a
+        href={`tel:${site.phone}`}
+        aria-label={`Llamar al ${site.phoneDisplay}`}
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line text-teal-deep transition-colors hover:border-teal-deep hover:bg-teal-deep hover:text-white min-[861px]:hidden"
+      >
+        <Icon name="phone" class="h-[18px] w-[18px]" />
+      </a>
       <Button
         href="#contacto"
         class="max-[860px]:h-10 max-[860px]:px-2.5 max-[860px]:py-0 max-sm:px-2 max-sm:text-xs"

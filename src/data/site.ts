@@ -12,9 +12,14 @@ export const site = {
   hoursShort: 'Lun – Vie',
 } as const;
 
-/** Construye un enlace de WhatsApp con mensaje prellenado. */
+/**
+ * Construye un enlace de WhatsApp con mensaje prellenado.
+ * Usa la URL larga de api.whatsapp.com (no wa.me): es la que reconoce la
+ * medición de conversiones de WhatsApp en las campañas de Google Ads.
+ */
 export function whatsappLink(message: string): string {
-  return `https://wa.me/${site.phone.replace('+', '')}?text=${encodeURIComponent(message)}`;
+  const phone = site.phone.replace('+', '');
+  return `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(message)}`;
 }
 
 export const whatsappDefaultLink = whatsappLink('Hola, necesito servicio técnico');
