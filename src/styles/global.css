@@ -70,6 +70,24 @@
     outline-offset: 2px;
   }
 
+  /*
+   * iOS Safari le da al input de fecha nativo un ancho intrínseco que ignora
+   * width: 100% y lo saca del contenedor. Quitar la apariencia nativa hace que
+   * respete el ancho; el min-height evita que colapse cuando está vacío.
+   */
+  @supports (-webkit-touch-callout: none) {
+    input[type="date"] {
+      -webkit-appearance: none;
+      appearance: none;
+      min-width: 0;
+    }
+
+    input[type="date"]::-webkit-date-and-time-value {
+      min-height: 1.5em;
+      text-align: left;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
